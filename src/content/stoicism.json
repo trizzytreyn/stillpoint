@@ -1,0 +1,212 @@
+{
+  "id": "stoicism",
+  "name": "Stoicism",
+  "tagline": "Agency, clarity, and what is yours to carry.",
+  "accentLight": "#A65D43",
+  "accentDark": "#C97E63",
+  "entryQuestionId": "q1_state",
+  "fallbackOutcomeId": "outcome_steady_resolve",
+  "questions": {
+    "q1_state": {
+      "id": "q1_state",
+      "type": "single_choice",
+      "prompt": "Take stock before the day takes you. Where does your mind stand right now?",
+      "options": [
+        {
+          "id": "strained",
+          "label": "Strained or braced",
+          "sublabel": "Carrying pressure, worry, or friction.",
+          "tags": ["control_friction", "strained"],
+          "nextQuestionId": "q2_control"
+        },
+        {
+          "id": "scattered",
+          "label": "Scattered or reactive",
+          "sublabel": "Pulled in several directions at once.",
+          "tags": ["scattered", "urgency"],
+          "nextQuestionId": "q2_distraction"
+        },
+        {
+          "id": "steady",
+          "label": "Steady and clear",
+          "sublabel": "Grounded enough to choose deliberately.",
+          "tags": ["grounded", "clarity"],
+          "nextQuestionId": "q2_virtue"
+        }
+      ]
+    },
+    "q2_control": {
+      "id": "q2_control",
+      "type": "single_choice",
+      "prompt": "Look closely at the heaviest thing on your mind. How much of it is actually up to you?",
+      "options": [
+        {
+          "id": "outside",
+          "label": "Mostly outside my control",
+          "sublabel": "Other people, outcomes, timing, or the past.",
+          "tags": ["control_friction", "external_weight"],
+          "nextQuestionId": "q3_intensity"
+        },
+        {
+          "id": "mixed",
+          "label": "Partly mine, partly not",
+          "sublabel": "I can influence the effort, not the result.",
+          "tags": ["control_friction", "agency"],
+          "nextQuestionId": "q3_intensity"
+        },
+        {
+          "id": "inside",
+          "label": "Squarely in my hands",
+          "sublabel": "A decision or action I have been delaying.",
+          "tags": ["avoidance", "agency"],
+          "nextQuestionId": "q3_intensity"
+        }
+      ]
+    },
+    "q2_distraction": {
+      "id": "q2_distraction",
+      "type": "chips",
+      "prompt": "What is dividing your attention today?",
+      "subtitle": "Select up to three.",
+      "maxSelections": 3,
+      "options": [
+        { "id": "others", "label": "Others' expectations", "tags": ["external_weight", "control_friction"] },
+        { "id": "unfinished", "label": "Unfinished tasks", "tags": ["scattered", "agency"] },
+        { "id": "future", "label": "Rehearsing the future", "tags": ["strained", "external_weight"] },
+        { "id": "noise", "label": "Digital noise", "tags": ["scattered", "urgency"] },
+        { "id": "fatigue", "label": "Physical fatigue", "tags": ["strained"] }
+      ],
+      "nextQuestionId": "q3_intensity"
+    },
+    "q2_virtue": {
+      "id": "q2_virtue",
+      "type": "single_choice",
+      "prompt": "Which cardinal quality does today ask of you most?",
+      "options": [
+        {
+          "id": "courage",
+          "label": "Courage",
+          "sublabel": "Facing an uncomfortable conversation or step.",
+          "tags": ["agency", "clarity"],
+          "nextQuestionId": "q3_intensity"
+        },
+        {
+          "id": "temperance",
+          "label": "Restraint",
+          "sublabel": "Doing less, speaking slower, keeping measure.",
+          "tags": ["grounded", "clarity"],
+          "nextQuestionId": "q3_intensity"
+        },
+        {
+          "id": "wisdom",
+          "label": "Discernment",
+          "sublabel": "Separating what matters from mere noise.",
+          "tags": ["clarity", "agency"],
+          "nextQuestionId": "q3_intensity"
+        }
+      ]
+    },
+    "q3_intensity": {
+      "id": "q3_intensity",
+      "type": "scale",
+      "prompt": "How tightly are you gripping the outcome of today?",
+      "scale": {
+        "minLabel": "Open-handed",
+        "maxLabel": "White-knuckled",
+        "steps": 5,
+        "lowTags": ["grounded"],
+        "midTags": ["agency"],
+        "highTags": ["control_friction", "strained"]
+      },
+      "nextQuestionId": "q4_note"
+    },
+    "q4_note": {
+      "id": "q4_note",
+      "type": "ephemeral_note",
+      "prompt": "Name one concern or task in a single line.",
+      "subtitle": "Optional. This vanishes the moment your session ends.",
+      "placeholder": "e.g., Waiting on a reply I cannot rush...",
+      "nextQuestionId": null
+    }
+  },
+  "outcomes": [
+    {
+      "id": "outcome_dichotomy",
+      "matchTags": ["control_friction", "external_weight"],
+      "title": "Return to Your Own Jurisdiction",
+      "body": "Most suffering begins when we demand authority over things we never owned. Draw a clean line between the event and your judgment of it. Give your full craft to the effort, then hand the outcome back to the world.",
+      "quote": {
+        "text": "Some things are in our control and others not. Make it your study to tell them apart.",
+        "attribution": "Epictetus, Enchiridion"
+      },
+      "practice": {
+        "type": "control_sort",
+        "title": "Within / Beyond",
+        "instruction": "Sort each weight honestly. Release what lies outside your hands; keep only what is yours to act on.",
+        "durationSeconds": 45,
+        "items": [
+          "How others interpret my tone today",
+          "The next honest action I choose to take",
+          "Whether things unfold on my preferred timeline",
+          "The steadiness of my own response"
+        ]
+      }
+    },
+    {
+      "id": "outcome_reclaim_focus",
+      "matchTags": ["scattered", "urgency"],
+      "title": "Narrow the Field",
+      "body": "Urgency is rarely the same as importance. When everything asks for you at once, ask one blunt question: is this necessary? Cut the non-essential without apology and do the next right thing cleanly.",
+      "quote": {
+        "text": "If you seek tranquility, do less — or more accurately, do what is essential.",
+        "attribution": "Marcus Aurelius, Meditations"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Three Measured Breaths",
+        "instruction": "Step out of the rush for 36 seconds. Let the pace slow before you pick up a single task.",
+        "durationSeconds": 36,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 3 }
+      }
+    },
+    {
+      "id": "outcome_deliberate_action",
+      "matchTags": ["avoidance", "agency"],
+      "title": "Move Before Readiness Arrives",
+      "body": "Hesitation feels like protection, but it quietly compounds the weight. You do not need certainty or enthusiasm to begin. Take the smallest concrete step that is already within your reach.",
+      "quote": {
+        "text": "The impediment to action advances action. What stands in the way becomes the way.",
+        "attribution": "Marcus Aurelius, Meditations"
+      },
+      "practice": {
+        "type": "control_sort",
+        "title": "Within / Beyond",
+        "instruction": "Separate the real obstacle from the story around it.",
+        "durationSeconds": 45,
+        "items": [
+          "Feeling completely ready before starting",
+          "Taking one five-minute first step",
+          "Guaranteeing a flawless result",
+          "Keeping my word to myself today"
+        ]
+      }
+    },
+    {
+      "id": "outcome_steady_resolve",
+      "matchTags": ["grounded", "clarity"],
+      "title": "Guard the Stillness You Have",
+      "body": "Clarity is easiest to practice before the day tests you. Carry this measured pace into the first friction you meet, not by hardening against it, but by refusing to be hurried.",
+      "quote": {
+        "text": "No person has the power to have everything they want, but it is in their power not to want what they do not have.",
+        "attribution": "Seneca, Letters from a Stoic"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Anchor the Pace",
+        "instruction": "Set the rhythm of your morning before the world sets it for you.",
+        "durationSeconds": 36,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 3 }
+      }
+    }
+  ]
+}

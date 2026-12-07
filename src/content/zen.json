@@ -1,0 +1,153 @@
+{
+  "id": "zen",
+  "name": "Zen Buddhism",
+  "tagline": "Presence, breath, and letting thoughts pass unheld.",
+  "accentLight": "#556B57",
+  "accentDark": "#7E9A80",
+  "entryQuestionId": "q1_weather",
+  "fallbackOutcomeId": "outcome_clear_sky",
+  "questions": {
+    "q1_weather": {
+      "id": "q1_weather",
+      "type": "single_choice",
+      "prompt": "Without trying to change it — what is the weather inside your mind right now?",
+      "options": [
+        {
+          "id": "stormy",
+          "label": "Crowded or stormy",
+          "sublabel": "Thoughts arriving faster than they leave.",
+          "tags": ["crowded", "clinging"],
+          "nextQuestionId": "q2_body"
+        },
+        {
+          "id": "foggy",
+          "label": "Foggy or heavy",
+          "sublabel": "Dullness, fatigue, or low quiet weight.",
+          "tags": ["foggy", "heavy"],
+          "nextQuestionId": "q2_body"
+        },
+        {
+          "id": "clear",
+          "label": "Open and quiet",
+          "sublabel": "Space between thoughts.",
+          "tags": ["open", "present"],
+          "nextQuestionId": "q2_sense"
+        }
+      ]
+    },
+    "q2_body": {
+      "id": "q2_body",
+      "type": "chips",
+      "prompt": "Where does the body notice this first?",
+      "subtitle": "Notice without fixing. Select up to three.",
+      "maxSelections": 3,
+      "options": [
+        { "id": "jaw", "label": "Jaw or brow", "tags": ["clinging", "tension"] },
+        { "id": "chest", "label": "Tightness in chest", "tags": ["crowded", "tension"] },
+        { "id": "shoulders", "label": "Raised shoulders", "tags": ["tension"] },
+        { "id": "breath", "label": "Shallow breath", "tags": ["crowded"] },
+        { "id": "numb", "label": "Far away / numb", "tags": ["foggy", "heavy"] }
+      ],
+      "nextQuestionId": "q3_clinging"
+    },
+    "q2_sense": {
+      "id": "q2_sense",
+      "type": "single_choice",
+      "prompt": "Pause for two seconds. What is the quietest thing you can sense right now?",
+      "options": [
+        {
+          "id": "breath",
+          "label": "The weight of my breath",
+          "tags": ["present", "open"],
+          "nextQuestionId": "q3_clinging"
+        },
+        {
+          "id": "sound",
+          "label": "A distant sound in the room",
+          "tags": ["present", "open"],
+          "nextQuestionId": "q3_clinging"
+        },
+        {
+          "id": "contact",
+          "label": "My hands resting where they are",
+          "tags": ["present", "grounded"],
+          "nextQuestionId": "q3_clinging"
+        }
+      ]
+    },
+    "q3_clinging": {
+      "id": "q3_clinging",
+      "type": "scale",
+      "prompt": "Right now, are you watching your thoughts — or standing inside them?",
+      "scale": {
+        "minLabel": "Watching them pass",
+        "maxLabel": "Caught inside them",
+        "steps": 5,
+        "lowTags": ["open", "present"],
+        "midTags": ["foggy"],
+        "highTags": ["clinging", "crowded"]
+      },
+      "nextQuestionId": "q4_note"
+    },
+    "q4_note": {
+      "id": "q4_note",
+      "type": "ephemeral_note",
+      "prompt": "If one thought keeps knocking, set it down here.",
+      "subtitle": "Optional. It leaves no trace when you close this screen.",
+      "placeholder": "Just a few words...",
+      "nextQuestionId": null
+    }
+  },
+  "outcomes": [
+    {
+      "id": "outcome_unclench",
+      "matchTags": ["crowded", "clinging", "tension"],
+      "title": "Leave the Front and Back Doors Open",
+      "body": "A noisy mind is not a failed practice. Let thoughts walk in, and let them walk out — just do not serve them tea. Return once, gently, to the simple fact of this breath.",
+      "quote": {
+        "text": "Let thoughts come and go. Just don't serve them tea.",
+        "attribution": "Shunryu Suzuki"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Paced Stillness",
+        "instruction": "Follow the circle. Nothing to achieve, nowhere else to be for the next 48 seconds.",
+        "durationSeconds": 48,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 4 }
+      }
+    },
+    {
+      "id": "outcome_fog_presence",
+      "matchTags": ["foggy", "heavy"],
+      "title": "Meet the Fog Without Arguing",
+      "body": "Heaviness only doubles when you insist you should feel bright. Sit beside the dullness as it is. Even on an overcast morning, the mountain has not moved.",
+      "quote": {
+        "text": "When walking, walk. When eating, eat.",
+        "attribution": "Zen Proverb"
+      },
+      "practice": {
+        "type": "release_gesture",
+        "title": "Set the Weight Down",
+        "instruction": "Press and hold the stone. Feel the subtle pulse soften until your hand rests effortlessly.",
+        "durationSeconds": 30
+      }
+    },
+    {
+      "id": "outcome_clear_sky",
+      "matchTags": ["open", "present"],
+      "title": "Beginner's Mind",
+      "body": "There is nothing extra to add to this moment. Notice the light on the wall, the weight of the phone in your palm, and the next ordinary thing in front of you.",
+      "quote": {
+        "text": "In the beginner's mind there are many possibilities, but in the expert's there are few.",
+        "attribution": "Shunryu Suzuki"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Quiet Breath",
+        "instruction": "Three slow cycles to stay close to what is already here.",
+        "durationSeconds": 36,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 3 }
+      }
+    }
+  ]
+}

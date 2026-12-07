@@ -1,0 +1,171 @@
+{
+  "id": "taoism",
+  "name": "Taoism",
+  "tagline": "Yielding to friction, patience, and effortless motion.",
+  "accentLight": "#4B6977",
+  "accentDark": "#7396A6",
+  "entryQuestionId": "q1_current",
+  "fallbackOutcomeId": "outcome_natural_rhythm",
+  "questions": {
+    "q1_current": {
+      "id": "q1_current",
+      "type": "single_choice",
+      "prompt": "If today were a river, how are you moving inside it right now?",
+      "options": [
+        {
+          "id": "upstream",
+          "label": "Pushing upstream",
+          "sublabel": "Forcing an outcome or fighting the timing.",
+          "tags": ["forcing", "friction"],
+          "nextQuestionId": "q2_resistance"
+        },
+        {
+          "id": "eddy",
+          "label": "Circling in an eddy",
+          "sublabel": "Overthinking without real movement.",
+          "tags": ["stuck", "overthinking"],
+          "nextQuestionId": "q2_muddy"
+        },
+        {
+          "id": "flowing",
+          "label": "Moving with the current",
+          "sublabel": "Unhurried and aligned with the day.",
+          "tags": ["flowing", "ease"],
+          "nextQuestionId": "q2_ease"
+        }
+      ]
+    },
+    "q2_resistance": {
+      "id": "q2_resistance",
+      "type": "single_choice",
+      "prompt": "Where is the sharpest friction coming from?",
+      "options": [
+        {
+          "id": "timing",
+          "label": "Wanting something sooner than it is ready",
+          "tags": ["forcing", "impatience"],
+          "nextQuestionId": "q3_effort"
+        },
+        {
+          "id": "perfection",
+          "label": "Trying too hard to get it right",
+          "tags": ["forcing", "friction"],
+          "nextQuestionId": "q3_effort"
+        },
+        {
+          "id": "other",
+          "label": "Trying to bend someone else's pace",
+          "tags": ["friction", "impatience"],
+          "nextQuestionId": "q3_effort"
+        }
+      ]
+    },
+    "q2_muddy": {
+      "id": "q2_muddy",
+      "type": "chips",
+      "prompt": "What keeps stirring the water?",
+      "subtitle": "Select up to three.",
+      "maxSelections": 3,
+      "options": [
+        { "id": "replaying", "label": "Replaying a conversation", "tags": ["overthinking", "stuck"] },
+        { "id": "indecision", "label": "Waiting for certainty", "tags": ["stuck", "forcing"] },
+        { "id": "comparison", "label": "Measuring my pace against others", "tags": ["impatience", "friction"] },
+        { "id": "exhaustion", "label": "Running on empty", "tags": ["fatigue", "stuck"] }
+      ],
+      "nextQuestionId": "q3_effort"
+    },
+    "q2_ease": {
+      "id": "q2_ease",
+      "type": "single_choice",
+      "prompt": "What would keep this lightness intact as the day unfolds?",
+      "options": [
+        {
+          "id": "unhurried",
+          "label": "Leaving small gaps between tasks",
+          "tags": ["flowing", "ease"],
+          "nextQuestionId": "q3_effort"
+        },
+        {
+          "id": "soft",
+          "label": "Answering small snags with curiosity",
+          "tags": ["ease", "flowing"],
+          "nextQuestionId": "q3_effort"
+        }
+      ]
+    },
+    "q3_effort": {
+      "id": "q3_effort",
+      "type": "scale",
+      "prompt": "How much force are you bringing to today?",
+      "scale": {
+        "minLabel": "Gentle & yielding",
+        "maxLabel": "Strained & pushing",
+        "steps": 5,
+        "lowTags": ["flowing", "ease"],
+        "midTags": ["overthinking"],
+        "highTags": ["forcing", "friction"]
+      },
+      "nextQuestionId": "q4_note"
+    },
+    "q4_note": {
+      "id": "q4_note",
+      "type": "ephemeral_note",
+      "prompt": "Name one place where you could soften your grip.",
+      "subtitle": "Optional. Like writing on water, this disappears after your session.",
+      "placeholder": "e.g., Let this afternoon unfold without rushing...",
+      "nextQuestionId": null
+    }
+  },
+  "outcomes": [
+    {
+      "id": "outcome_wu_wei",
+      "matchTags": ["forcing", "friction", "impatience"],
+      "title": "Water Does Not Argue With the Stone",
+      "body": "When you push harder against a closed door, you spend the strength meant for the open path beside it. Soften ten percent. Let the work happen with less strain and watch where the opening already sits.",
+      "quote": {
+        "text": "Nature does not hurry, yet everything is accomplished.",
+        "attribution": "Lao Tzu, Tao Te Ching"
+      },
+      "practice": {
+        "type": "release_gesture",
+        "title": "Yield the Resistance",
+        "instruction": "Press and hold the stone gently. Feel the effort dissolve into stillness.",
+        "durationSeconds": 30
+      }
+    },
+    {
+      "id": "outcome_muddy_water",
+      "matchTags": ["stuck", "overthinking", "fatigue"],
+      "title": "Let the Sediment Settle",
+      "body": "You cannot clear muddy water by stirring it faster. Step back from the decision for a brief pause. Clarity arrives on its own once the surface stops moving.",
+      "quote": {
+        "text": "Who can wait quietly while the mud settles? Who can remain still until the moment of action?",
+        "attribution": "Lao Tzu, Tao Te Ching"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Still Water",
+        "instruction": "Four slow breaths to let the surface settle before deciding anything.",
+        "durationSeconds": 48,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 4 }
+      }
+    },
+    {
+      "id": "outcome_natural_rhythm",
+      "matchTags": ["flowing", "ease"],
+      "title": "Move Without Leaving a Wake",
+      "body": "When your pace matches the day, effort stops feeling like friction. Keep your hands light on the wheel — do what is in front of you, then rest when it is done.",
+      "quote": {
+        "text": "When I let go of what I am, I become what I might be.",
+        "attribution": "Lao Tzu, Tao Te Ching"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Unhurried Breath",
+        "instruction": "Three quiet cycles to stay in rhythm with the day.",
+        "durationSeconds": 36,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 3 }
+      }
+    }
+  ]
+}
