@@ -1,6 +1,7 @@
 import stoicismJson from './stoicism.json';
 import zenJson from './zen.json';
 import taoismJson from './taoism.json';
+import processRelationalJson from './process-relational.json';
 import type { TraditionPack } from '../engine/types';
 import { validateTraditionPack } from '../engine/validatePack';
 
@@ -8,6 +9,7 @@ const RAW_TRADITIONS: TraditionPack[] = [
   stoicismJson as TraditionPack,
   zenJson as TraditionPack,
   taoismJson as TraditionPack,
+  processRelationalJson as TraditionPack,
 ];
 
 // Validate packs at module load in dev so malformed JSON fails loudly

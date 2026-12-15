@@ -16,7 +16,12 @@ function loadPack(filename) {
 }
 
 describe('Tradition JSON packs', () => {
-  for (const filename of ['stoicism.json', 'zen.json', 'taoism.json']) {
+  for (const filename of [
+    'stoicism.json',
+    'zen.json',
+    'taoism.json',
+    'process-relational.json',
+  ]) {
     it(`${filename} passes schema, reference, and cycle validation`, () => {
       const pack = loadPack(filename);
       const result = validateTraditionPack(pack);

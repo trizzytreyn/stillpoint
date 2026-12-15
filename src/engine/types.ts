@@ -1,4 +1,9 @@
-export type TraditionId = 'stoicism' | 'zen' | 'taoism' | (string & {});
+export type TraditionId =
+  | 'stoicism'
+  | 'zen'
+  | 'taoism'
+  | 'process-relational'
+  | (string & {});
 
 export type QuestionType = 'single_choice' | 'scale' | 'chips' | 'ephemeral_note';
 

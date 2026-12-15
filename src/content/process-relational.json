@@ -1,0 +1,200 @@
+{
+  "id": "process-relational",
+  "name": "Process-Relational",
+  "tagline": "Becoming, interdependence, and creative advance.",
+  "accentLight": "#6E5A78",
+  "accentDark": "#A18BB0",
+  "entryQuestionId": "q1_becoming",
+  "fallbackOutcomeId": "outcome_concrescence",
+  "questions": {
+    "q1_becoming": {
+      "id": "q1_becoming",
+      "type": "single_choice",
+      "prompt": "You are not a fixed object — you are an unfolding event. How does your becoming feel right now?",
+      "options": [
+        {
+          "id": "repeating",
+          "label": "Repeating an old pattern",
+          "sublabel": "Feeling pulled back into what came before.",
+          "tags": ["repeating", "inheritance"],
+          "nextQuestionId": "q2_inheritance"
+        },
+        {
+          "id": "tangled",
+          "label": "Shaped by surrounding currents",
+          "sublabel": "Absorbing the weight, pace, or mood of others.",
+          "tags": ["tangled", "relational"],
+          "nextQuestionId": "q2_relations"
+        },
+        {
+          "id": "emerging",
+          "label": "Open to something new",
+          "sublabel": "Sensing a quiet shift or fresh possibility.",
+          "tags": ["emerging", "novelty"],
+          "nextQuestionId": "q2_lure"
+        }
+      ]
+    },
+    "q2_inheritance": {
+      "id": "q2_inheritance",
+      "type": "single_choice",
+      "prompt": "Every moment inherits the past, yet never has to copy it. What echo from before is loudest right now?",
+      "options": [
+        {
+          "id": "reflex",
+          "label": "A familiar habit or defensive reflex",
+          "tags": ["repeating", "fixed"],
+          "nextQuestionId": "q3_openness"
+        },
+        {
+          "id": "story",
+          "label": "An old story about who I am supposed to be",
+          "tags": ["inheritance", "fixed"],
+          "nextQuestionId": "q3_openness"
+        },
+        {
+          "id": "yesterday",
+          "label": "Unfinished tension carried over from yesterday",
+          "tags": ["inheritance", "repeating"],
+          "nextQuestionId": "q3_openness"
+        }
+      ]
+    },
+    "q2_relations": {
+      "id": "q2_relations",
+      "type": "chips",
+      "prompt": "Which webs of relation are shaping your energy today?",
+      "subtitle": "Select up to three.",
+      "maxSelections": 3,
+      "options": [
+        { "id": "close", "label": "Someone close to me", "tags": ["relational"] },
+        { "id": "work", "label": "Work or shared obligations", "tags": ["relational", "tangled"] },
+        { "id": "world", "label": "The noise of the wider world", "tags": ["tangled"] },
+        { "id": "body", "label": "My body and physical surroundings", "tags": ["relational", "fluid"] },
+        { "id": "unspoken", "label": "Unspoken expectations", "tags": ["tangled", "inheritance"] }
+      ],
+      "nextQuestionId": "q3_openness"
+    },
+    "q2_lure": {
+      "id": "q2_lure",
+      "type": "single_choice",
+      "prompt": "What quiet possibility is luring this moment forward?",
+      "options": [
+        {
+          "id": "curiosity",
+          "label": "A fresh question worth exploring",
+          "tags": ["novelty", "emerging"],
+          "nextQuestionId": "q3_openness"
+        },
+        {
+          "id": "connection",
+          "label": "Meeting someone with real presence",
+          "tags": ["relational", "novelty"],
+          "nextQuestionId": "q3_openness"
+        },
+        {
+          "id": "creation",
+          "label": "Shaping something that did not exist before",
+          "tags": ["novelty", "fluid"],
+          "nextQuestionId": "q3_openness"
+        }
+      ]
+    },
+    "q3_openness": {
+      "id": "q3_openness",
+      "type": "scale",
+      "prompt": "Right now, do you feel more like a finished thing — or an open process?",
+      "scale": {
+        "minLabel": "Fixed & locked in",
+        "maxLabel": "Fluid & becoming",
+        "steps": 5,
+        "lowTags": ["fixed", "repeating"],
+        "midTags": ["balanced"],
+        "highTags": ["fluid", "emerging"]
+      },
+      "nextQuestionId": "q4_note"
+    },
+    "q4_note": {
+      "id": "q4_note",
+      "type": "ephemeral_note",
+      "prompt": "Name one relationship or situation you want to meet with fresh eyes today.",
+      "subtitle": "Optional. Like every passing moment, this is not saved.",
+      "placeholder": "e.g., Listening without rehearsing my usual reply...",
+      "nextQuestionId": null
+    }
+  },
+  "outcomes": [
+    {
+      "id": "outcome_creative_advance",
+      "matchTags": ["repeating", "inheritance", "fixed"],
+      "title": "You Are Not Your Last Moment",
+      "body": "The past hands you raw material, never a final verdict. Every instant is a fresh occasion to weave what you inherited into something slightly different. Even a one-degree shift breaks repetition and turns habit back into becoming.",
+      "quote": {
+        "text": "The many become one, and are increased by one.",
+        "attribution": "Alfred North Whitehead, Process and Reality"
+      },
+      "practice": {
+        "type": "release_gesture",
+        "title": "Loosen the Old Form",
+        "instruction": "Press and hold the stone gently. Let the shape of yesterday soften so today can take a new form.",
+        "durationSeconds": 30
+      }
+    },
+    {
+      "id": "outcome_relational_web",
+      "matchTags": ["tangled", "relational"],
+      "title": "Held Within a Living Web",
+      "body": "Nothing exists in isolation — you are continually shaped by the people, rooms, and rhythms around you, and you shape them in return. Notice what you have absorbed without choosing it, then offer back one small note of steadiness.",
+      "quote": {
+        "text": "No entity can be conceived in complete abstraction from the system of the universe.",
+        "attribution": "Alfred North Whitehead, Process and Reality"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Relational Breath",
+        "instruction": "Four slow cycles. Notice the air moving between the room and your lungs — a reminder that you are in exchange, not alone.",
+        "durationSeconds": 48,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 4 }
+      }
+    },
+    {
+      "id": "outcome_lure_of_novelty",
+      "matchTags": ["emerging", "novelty", "fluid"],
+      "title": "Follow the Quiet Lure",
+      "body": "Novelty rarely arrives with fanfare; it begins as a subtle pull toward what feels alive. Protect a small pocket of curiosity today before routine closes over it. Creative advance happens one attentive choice at a time.",
+      "quote": {
+        "text": "Life is an offensive, directed against the repetitious mechanism of the universe.",
+        "attribution": "Alfred North Whitehead, Adventures of Ideas"
+      },
+      "practice": {
+        "type": "breath_pacer",
+        "title": "Space for What Emerges",
+        "instruction": "Three unhurried breaths to keep the door open to what is newly arriving.",
+        "durationSeconds": 36,
+        "breathPattern": { "inhale": 4, "hold": 2, "exhale": 6, "cycles": 3 }
+      }
+    },
+    {
+      "id": "outcome_concrescence",
+      "matchTags": ["balanced"],
+      "title": "Weaving the Present Occasion",
+      "body": "Right now you stand at the seam where what has been meets what could be. You do not need to erase your history or force the future — only decide which threads belong in the moment you are weaving next.",
+      "quote": {
+        "text": "We cannot think first and act afterwards. From the moment of birth we are immersed in action.",
+        "attribution": "Alfred North Whitehead"
+      },
+      "practice": {
+        "type": "control_sort",
+        "title": "Inherited / Newly Chosen",
+        "instruction": "Sort what belongs to old inertia (set down) from what you can freshly choose in this moment (keep & act).",
+        "durationSeconds": 45,
+        "items": [
+          "Reacting the exact way I did last week",
+          "Bringing curiosity to the next conversation",
+          "Expecting myself to already be a finished product",
+          "Making one small creative shift today"
+        ]
+      }
+    }
+  ]
+}
